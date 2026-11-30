@@ -7,6 +7,23 @@ or document meaning; a minor adds or revises requirements, verdicts, or
 record shapes and still reads earlier records; a major changes what
 earlier records mean.
 
+## 4.5.0 - 2026-10-15
+
+Spec revision 21, on the developer's ok of 2026-10-15. Earlier logs still read. A backlog item that takes over a decision has a new optional `decision` field, so a log holding one needs Sudus 4.5.0 or later.
+
+- A superseded commitment's unbuilt decision no longer holds its successor (issue #71). A Consequential decision recorded under a commitment the developer superseded held the successor's `build` and Done, although its work belongs to the commitment set aside and the successor cannot realize it truthfully. Such a decision now carries. When the successor's requirements include one the decision rests on, the successor builds it as before. Otherwise wake names `backlog DECISION` before `done`, and `sudus item --backlog --decision ID` moves it to the backlog, with the slug, source requirement and body taken from the decision unless given. The item is promoted after Done like any backlog item. The supersession's own decision still holds the successor.
+- A measured decision's `rests_on` also names the requirements among its draft's concerns, so a supersession carries it by requirement too. A measured decision recorded earlier names no requirement, so it moves to the backlog, sourced from the commitment it was recorded under.
+
+## 4.4.0 - 2026-10-13
+
+Spec revision 20, on the developer's ok of 2026-10-13. No record shape changes; earlier logs still read, and a request that fits is built as before, so earlier measurements and calibration are unchanged.
+
+- A Consequential decision on a large commitment can be measured (issue #69). The measurement state carries the text of every requirement in the commitment, so a commitment with many requirements filled the request by itself: every `sudus measure` on it was `unavailable oversize`, the agent could cut nothing, and every Consequential decision went to the developer. A request over a size limit is now built once more with the text of only the requirements the draft's concerns name; the others keep their identifier and text digest. When that request fits, it is sent, and the measurement's reason ends with "sent with requirement text for REQ only (the full request: ...)", so `sudus decide --consequential` can follow. When it still does not fit, the draft is `unavailable oversize`, the reason ends with "with requirement text for REQ only", and `sudus escalate --consequential` takes it to the developer as before.
+
+## 4.3.2 - 2026-10-13
+
+- Wake reads an identity probe the way check recorded it under the Codex sandbox (issue #70). Node gives a child's stdout and stderr as a socket pair, and under the Codex sandbox a Node program writing to that socket through `process.stdout` prints nothing and still exits 0. So a probe such as `npm --version` read as "" in wake, which Codex runs inside the sandbox, and as "11.3.0" in `sudus check`, which writes `.git` and so runs outside it. The identities never matched, and wake named `run REQ` after every passing check. A probe now writes into a pipe that `cat` copies out, and its exit status still decides. A probe's value is unchanged outside the sandbox, so existing receipts stay current. Mechanism commands run as before: `sudus check` cannot run inside the Codex sandbox, which keeps `.git` read-only.
+
 ## 4.3.1 - 2026-10-11
 
 - `sudus promote` adds the roadmap section a backlog item lacks (issue #68). Wake named `promote ITEM` for any backlog item, but an item captured with `sudus item --backlog` has no section in docs/spec/roadmap.md, and promote refused it with "no roadmap section ITEM". Promote now adds `## ITEM` with a `Requirements:` line naming the item's source requirement, which capture already checked is Agreed, and a line that says what it delivers with the item's body. A body naming an identifier the specification does not define would fail lint, so that section names the item instead; the body is in the promotion decision either way. The section is written in the promotion's one transaction with the `Current:` move, so recovery after a crash completes it with the rest. A section written beforehand is used as it is, so the agent can still name more requirements.
