@@ -291,13 +291,12 @@ test('untouched files named with a tab or a newline are unchanged touches (issue
 // timeout, so a loop brought back cannot hang the suite.
 test('a dangling symlink at the check lock is a bounded refusal naming it, not an endless retry (issue #48)', async () => {
   const { execFile } = await import('node:child_process');
-  const { pathToFileURL } = await import('node:url');
   const cwd = await initialized();
   await symlink('missing-target', await gitPath(cwd, 'sudus-check.lock'));
-  const script = `import { withCheckLock } from ${JSON.stringify(pathToFileURL(join(process.cwd(), 'lib/lease.mjs')).href)};
+  const script = `import { withCheckLock } from ${JSON.stringify(new URL('../../lib/kernel/lease.mjs', import.meta.url).href)};
 try { await withCheckLock(${JSON.stringify(cwd)}, async () => console.log('acquired')); } catch (e) { console.log(e.message); }`;
   const r = await new Promise((resolve) => execFile(process.execPath, ['--input-type=module', '-e', script], { timeout: 10000, killSignal: 'SIGKILL' }, (error, stdout) => resolve({ error, stdout })));
-  assert.equal(r.error?.killed ?? false, false, 'withCheckLock did not return within 10 s');
+  assert.equal(r.error, null, 'withCheckLock subprocess must exit successfully');
   assert.match(r.stdout, /sudus-check\.lock is a symlink; remove it by hand, then retry/);
 });
 
