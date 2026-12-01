@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { writeFile } from 'node:fs/promises';
 import { loopRepo, mechanismFor } from './helpers/loop.mjs';
 import { git, gitPath } from '../lib/gitx.mjs';
-import { BOUNDS, ADMIN, bump, readCounter, resetOnProgress, settle, guardKernelWrite, LivenessError, withLoop, openCycleEscalation } from '../lib/cycle.mjs';
+import { BOUNDS, ADMIN, bump, readCounter, resetOnProgress } from '../lib/cycle-counter.mjs';
+import { settle, guardKernelWrite, LivenessError, withLoop, openCycleEscalation } from '../lib/cycle.mjs';
 import { readState, verdictOf, wake, progressMade, progressSummary } from '../lib/wake.mjs';
 import { begin } from '../lib/lease.mjs';
 import { declare } from '../lib/mechanisms.mjs';
@@ -95,7 +96,7 @@ test('semantic progress resets the count; a snapshot or record alone does not', 
   await settle(r.cwd, V('record', 'b'), await readState(r.cwd));            // completes record a
   const esc = await r.escalate('DEMO-001'); await r.answer(esc, 'ok');      // developer authorizes continuation
   await settle(r.cwd, V('record', 'c'), await readState(r.cwd));
-  assert.equal((await (await import('../lib/cycle.mjs')).readCounter(r.cwd)).total, 1);   // reset, then the completion of record b starts the new window
+  assert.equal((await (await import("../lib/cycle-counter.mjs")).readCounter(r.cwd)).total, 1);   // reset, then the completion of record b starts the new window
 });
 
 // Fix round 1, item 6: progressSummary's obligations count used to include openBreaches(log), so
@@ -193,7 +194,7 @@ test('withLoop settles after a state-changing command and leaves wake pure', asy
   const r = await loopRepo();
   const result = await withLoop(r.cwd, 'begin', () => begin(r.cwd, { action: 'implement', target: 'DEMO-001', touch: [] }));
   assert.ok(result);
-  const c = await (await import('../lib/cycle.mjs')).readCounter(r.cwd);
+  const c = await (await import("../lib/cycle-counter.mjs")).readCounter(r.cwd);
   assert.deepEqual(c.last, { action: 'run', target: 'DEMO-001' });
 });
 

@@ -733,7 +733,7 @@ test('a brief runs a shared mechanism identity probe once, not once per requirem
   const { declared } = await import('./helpers/mechanism-fixture.mjs');
   const { appendRecord } = await import('../lib/records.mjs');
   const { writeWorkspaceSnapshot } = await import('../lib/snapshots.mjs');
-  const { requirementDigest } = await import('../lib/mechanisms.mjs');
+  const { requirementDigest } = await import("../lib/mechanism-state.mjs");
   const { check } = await import('../lib/check.mjs');
   const { review: recordReview, brief: writeBrief } = await import('../lib/review.mjs');
   const { readFile: rf } = await import('node:fs/promises');

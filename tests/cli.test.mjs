@@ -293,7 +293,7 @@ test('sudus decisions --read: the full two-step signed flow succeeds; a signatur
 // binary. This drives `sudus begin --touch`, a real file change, and `sudus end` entirely through
 // main(), the same path bin/sudus.mjs uses, and checks the definition on disk afterward.
 import { declared as mechanismDeclared, project as mechanismProject, DEFINITION as MECHANISM_DEFINITION } from './helpers/mechanism-fixture.mjs';
-import { readMechanisms } from '../lib/mechanisms.mjs';
+import { readMechanisms } from '../lib/mechanism-state.mjs';
 import { writeFile } from 'node:fs/promises';
 
 // Fix round 1 item 6 addendum: `sudus declare` and `sudus check` were never wired into main()'s
@@ -519,7 +519,7 @@ import { project } from './helpers/commitment-fixture.mjs';
 import { loopRepo } from './helpers/loop.mjs';
 import { done } from '../lib/commitment.mjs';
 import { readLog } from '../lib/records.mjs';
-import { readAdr } from '../lib/adr.mjs';
+import { readAdr } from '../lib/adr-state.mjs';
 
 test('sudus start prints one line and writes a start record reachable only through main()', async (t) => {
   const repo = await project();

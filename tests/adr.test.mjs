@@ -6,7 +6,8 @@ import { join } from 'node:path';
 import { canonicalize, sha256, ulid } from '../lib/canon.mjs';
 import { writeWorkspaceSnapshot } from '../lib/snapshots.mjs';
 import { readLog } from '../lib/records.mjs';
-import { appendDecision, readAdr, queue, adrDigest, decide, supersedeDecision, AdrError, ADR_PATH } from '../lib/adr.mjs';
+import { appendDecision, decide, supersedeDecision } from '../lib/adr.mjs';
+import { readAdr, queue, adrDigest, AdrError, ADR_PATH } from '../lib/adr-state.mjs';
 import { project } from './helpers/commitment-fixture.mjs';
 
 const draft = { title: 'Use a map', rests_on: ['DEMO-001'], wrong_if: 'the map is slower', body: 'A map replaces the list.' };
@@ -134,7 +135,7 @@ test('breach: a final line without its newline', async () => {
 
 // Fix round 1
 
-import { decisionAppendBytes } from '../lib/adr.mjs';
+import { decisionAppendBytes } from '../lib/adr-state.mjs';
 
 // Fix round 2 finding 1: renamed from decisionFileBytes and narrowed. It used to return the whole
 // file's new bytes (the existing content, read here, plus the new line), for the caller to stage

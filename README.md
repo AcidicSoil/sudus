@@ -146,16 +146,68 @@ on this machine (permissions `0600`), separate from protected project settings:
 }
 ```
 
-On the first `sudus measure`, an exact matching model/endpoint entry can launch
+For a direct runtime, on the first `sudus measure`, an exact matching model/endpoint entry can launch
 the process once. Sudus waits for readiness, verifies `GET /v1/models`, and
 refuses a mismatched service. Later requests reuse it. Native llama.cpp
 `--sleep-idle-seconds 900` releases its model memory after 15 idle minutes;
 the next score wakes it in the same server process. The timeout is configurable
 per registered runtime. Add more entries for other System One models without
 changing Sudus code. Only user-owned registry commands can launch processes;
-project files cannot specify executables. Sudus never downloads models, launches
-an unregistered model, changes backend, or silently falls back. The service
+project files cannot specify executables. Sudus does not request model downloads,
+change backend, or silently select a substitute model. The service
 remains running but sleeping between uses, until stopped or WSL exits.
+
+### Discover multiple local models
+
+For llama.cpp router mode, register an endpoint once rather than listing every
+model in Sudus. Replace the direct runtime entry (do not duplicate its endpoint):
+
+```json
+{
+  "version": 1,
+  "runtimes": [
+    {
+      "mode": "router",
+      "endpoint": "http://127.0.0.1:8800/v1/systemone",
+      "executable": "/absolute/path/to/llama-server",
+      "args": ["--models-dir", "/absolute/path/to/local-ggufs",
+        "--models-preset", "/absolute/path/to/models.ini",
+        "--host", "127.0.0.1", "--port", "8800",
+        "--models-max", "1", "--sleep-idle-seconds", "900",
+        "--no-models-autoload", "--no-ui"],
+      "startup_timeout_ms": 240000
+    }
+  ]
+}
+```
+
+Use an existing local model directory, optionally with a native llama.cpp
+preset file for stable, explicitly configured IDs. Omit `--models-preset`
+when no presets are needed. Keep only local files in presets; the directory
+can contain symlinks to cached GGUFs, without copying model weights.
+Restart the router after changing its configured inventory.
+
+```sh
+sudus models
+sudus models --endpoint http://127.0.0.1:8800/v1/systemone
+```
+
+The command returns JSON containing endpoint, model ID and status for
+available models advertising `architecture.output_modalities: ["decisions"]`.
+With no endpoint it discovers configured routers; with an endpoint it can
+also inspect a running unregistered loopback service. Discovery may start
+a registered router, but never requests model loading or sends project state.
+Text-only, incomplete and failed models are excluded. A model reporting native
+decision support is a candidate, not proof of scoring quality or calibration.
+
+Choose an exact discovered ID in the project's authorized `inference.model`
+setting and use the `system-one` backend. Sudus starts the router once,
+checks that the selected ID supports decisions, requests loading if needed
+and waits for the configured startup deadline before sending the five scores.
+An unavailable, incompatible or unknown selection fails; it never switches to
+another model. Native idle sleep and model memory management remain llama.cpp's
+responsibility. Legacy single-model registrations and pinned adapters continue
+to work unchanged.
 
 Use the downloaded GGUF file directly; no conversion or model-specific Sudus
 adapter is required. A chat-only API does not provide System One scores.

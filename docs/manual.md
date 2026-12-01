@@ -1069,6 +1069,18 @@ No registry means that Sudus retains the prior behavior: it does not launch a
 server and connects to the configured loopback endpoint directly. No automatic
 model downloads or fallbacks occur.
 
+For several local models, the registry also supports a model-independent entry
+with `"mode": "router"` and no `model` field. Configure llama.cpp's
+`--models-dir` and optionally `--models-preset` in its launch arguments.
+Run `sudus models` to discover the configured routers, or `sudus models
+--endpoint <loopback-systemone-url>` to inspect one endpoint. Discovery filters
+the service's native decision-capability metadata and does not request model
+loading. Select an exact returned ID in the protected project settings.
+The selected model is checked and loaded before inference; failures do not
+select a substitute. See the [router configuration example](../README.md#discover-multiple-local-models).
+An advertised decision capability does not establish checkpoint provenance
+or calibration.
+
 Use the same configuration shape for every future compatible model.
 
 The `inference` settings block is shown in the README. Set its `enabled`,

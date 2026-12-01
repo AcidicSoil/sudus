@@ -272,7 +272,7 @@ test('the authorization record carries the three digests by the shared rule', as
 });
 
 import { supersede, carriedRecords } from '../lib/commitment.mjs';
-import { readAdr } from '../lib/adr.mjs';
+import { readAdr } from '../lib/adr-state.mjs';
 import { appendRecord } from '../lib/records.mjs';
 
 test('supersede writes the developer-quoted decision and a superseded record, and does not move Current:', async () => {
@@ -339,7 +339,7 @@ test('carriedRecords carries unanswered escalations and unfixed defects, not ans
 });
 
 import { promote } from '../lib/commitment.mjs';
-import { queue } from '../lib/adr.mjs';
+import { queue } from '../lib/adr-state.mjs';
 
 async function finished(repo) {
   await start(repo.cwd, 'first');
@@ -550,7 +550,7 @@ test('issue #68: a refused promote leaves the roadmap without the section', asyn
 
 import { realize, RealizationError } from '../lib/commitment.mjs';
 import { decide, appendDecision } from '../lib/adr.mjs';
-import { recordManagedWrite } from '../lib/scope.mjs';
+import { recordManagedWrite } from '../lib/managed-writes.mjs';
 
 const buildDraft = { title: 'Split main', rests_on: ['DEMO-001'], wrong_if: 'the split hides the greeting', body: 'Move the greeting into a module.' };
 
@@ -809,7 +809,7 @@ test('Fix round 1 finding 4: start refuses to move Current: outside a supersessi
 // Fix round 3
 
 import { stage, preIdentities, readStaging, applyWrites, writeAtomic, effectsHappened } from '../lib/tx.mjs';
-import { decisionAppendBytes } from '../lib/adr.mjs';
+import { decisionAppendBytes } from '../lib/adr-state.mjs';
 import { writeWorkspaceSnapshot } from '../lib/snapshots.mjs';
 import { preflight } from '../lib/scope.mjs';
 

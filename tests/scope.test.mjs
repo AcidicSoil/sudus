@@ -28,7 +28,7 @@ test('workspaceDelta lists added, modified and deleted paths against a snapshot 
   assert.match(delta[1].sha, /^[0-9a-f]{40}$/); assert.equal(delta[0].sha, null);
 });
 
-import { declaredPaths, isDeclared, leaseCovers, declarationSetDigest } from '../lib/scope.mjs';
+import { declaredPaths, isDeclared, leaseCovers, declarationSetDigest } from '../lib/declared-paths.mjs';
 
 const mechs = {
   demo: { definition: { inputs: ['src/demo.mjs', 'flags'], documents: [], requirements: ['DEMO-001'] }, definitionDigest: 'sha256:' + 'a'.repeat(64), review: {} },
@@ -84,7 +84,8 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { git } from '../lib/gitx.mjs';
 import { appendDecision } from '../lib/adr.mjs';
-import { protectedDigests, kernelManagedValid } from '../lib/scope.mjs';
+import { protectedDigests } from '../lib/auth.mjs';
+import { kernelManagedValid } from '../lib/scope.mjs';
 
 test('a file with a group or other execute bit but no owner bit is 100644, as git reads it', async () => {
   const r = await loopRepo();
@@ -348,7 +349,7 @@ test('a kept path is not observed again while another breach is still open, and 
 });
 
 test('keep accepts the escalation sudus escalate itself writes, with the breach:<sha> token the parser accepts', async () => {
-  const { escalate: escalateDraft, answer: answerDraft } = await import('../lib/escalate.mjs');
+  const { escalate: escalateDraft, answer: answerDraft } = await import("../lib/escalate.mjs");
   const r = await loopRepo();
   await r.write('src/stray.mjs', 'x\n');
   const [b] = await preflight(r.cwd, await r.log(), { command: 'check' });
@@ -383,7 +384,7 @@ test('restore is refused while the path differs from its allowed base', async ()
 });
 
 import { runWithPreflight, STATE_CHANGING } from '../lib/scope.mjs';
-import { readMechanisms } from '../lib/mechanisms.mjs';
+import { readMechanisms } from '../lib/mechanism-state.mjs';
 
 test('declare runs the preflight first, so a declaration legalizes only future changes', async () => {
   const r = await loopRepo();
@@ -618,7 +619,7 @@ test('a renamed file is reported as the old path deleted and the new path added'
 // ==== Fix round 2 ====
 
 import { symlink } from 'node:fs/promises';
-import { recordManagedWrite, managedWriteDigest } from '../lib/scope.mjs';
+import { recordManagedWrite, managedWriteDigest } from '../lib/managed-writes.mjs';
 import { gitPath } from '../lib/gitx.mjs';
 import { sha256 } from '../lib/canon.mjs';
 

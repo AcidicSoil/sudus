@@ -58,7 +58,7 @@ import { check, productDigest, outputPresent, OUTPUT_DIR } from '../lib/check.mj
 import { readLog, decodeRecord } from '../lib/records.mjs';
 import { readSnapshot } from '../lib/snapshots.mjs';
 import { catCommit } from '../lib/gitx.mjs';
-import { readMechanisms } from '../lib/mechanisms.mjs';
+import { readMechanisms } from '../lib/mechanism-state.mjs';
 import { sha256 } from '../lib/canon.mjs';
 
 async function lastReceipt(cwd) { const log = await readLog(cwd); return log.filter((r) => r.kind === 'receipt').at(-1); }

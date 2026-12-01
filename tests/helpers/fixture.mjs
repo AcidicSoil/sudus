@@ -9,7 +9,7 @@ import { readLog } from "../../lib/records.mjs";
 import { authorize } from "../../lib/auth.mjs";
 import { init } from "../../lib/init.mjs";
 import { loadSettings } from "../../lib/settings.mjs";
-import { answer } from "../../lib/escalate.mjs";
+import { answer } from '../../lib/escalate.mjs';
 import { supersede, retire } from "../../lib/commitment.mjs";
 
 export const ROOT = resolve(new URL("../..", import.meta.url).pathname);

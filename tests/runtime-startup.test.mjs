@@ -77,3 +77,109 @@ test('existing busy port remains untouched; startup timeout fails closed',async(
  await assert.rejects(ensureRuntime(options(fx,svc)),e=>e instanceof RuntimeStartError&&e.kind==='startup_timeout');
  assert.equal(svc.spawned.length,0);
 },{startup_timeout_ms:300}));
+
+const modelCard = (id, status = 'unloaded', modality = 'decisions') => ({
+  id, architecture: { output_modalities: [modality] }, status: { value: status },
+});
+
+function routerService() {
+  let online = false;
+  let cards = [modelCard('future-score-model'), modelCard('chat-model', 'unloaded', 'text')];
+  const calls = [], spawned = [];
+  const fetchImpl = async (url, init = {}) => {
+    if (!online) throw Error('offline');
+    const path = new URL(url).pathname;
+    calls.push([path, init.method ?? 'GET', init.body]);
+    if (path === '/health') return response(200, { status: 'ok' });
+    if (path === '/v1/models') return response(200, { data: cards });
+    if (path === '/models/load') {
+      const { model } = JSON.parse(init.body);
+      cards = cards.map(card => card.id === model ? modelCard(model, 'loaded') : card);
+      return response(200, { success: true });
+    }
+    throw Error('unexpected route');
+  };
+  const spawnImpl = (file, args) => {
+    online = true; spawned.push({ file, args });
+    const child = new EventEmitter(); child.unref = () => {};
+    return child;
+  };
+  return { fetchImpl, spawnImpl, calls, spawned };
+}
+
+const routerEntry = { mode: 'router', model: undefined, args: ['--models-dir', '/local/models'] };
+
+test('router registry starts without a pinned model and loads only the explicitly selected decision model', async () => fixture(async fx => {
+  const svc = routerService();
+  const opts = { ...options(fx, svc), model: 'future-score-model' };
+  assert.equal(await ensureRuntime(opts), true);
+  assert.equal(await ensureRuntime(opts), true);
+  assert.equal(svc.spawned.length, 1);
+  assert.deepEqual(svc.calls.filter(call => call[0] === '/models/load'), [
+    ['/models/load', 'POST', JSON.stringify({ model: 'future-score-model' })],
+  ]);
+  await assert.rejects(ensureRuntime({ ...opts, model: 'chat-model' }), e => e.kind === 'model_incompatible');
+  await assert.rejects(ensureRuntime({ ...opts, model: 'missing-model' }), e => e.kind === 'model_mismatch');
+  assert.equal(svc.calls.filter(call => call[0] === '/models/load').length, 1);
+}, routerEntry));
+
+test('discovery starts a configured router without loading weights and filters native decision capabilities', async () => fixture(async fx => {
+  const svc = routerService();
+  const { discoverModels } = await import('../lib/runtime-startup.mjs');
+  assert.deepEqual(await discoverModels({ ...options(fx, svc), endpoint }), [
+    { endpoint, model: 'future-score-model', status: 'unloaded' },
+  ]);
+  assert.equal(svc.spawned.length, 1);
+  assert.equal(svc.calls.some(call => call[1] === 'POST'), false);
+}, routerEntry));
+
+test('models CLI discovers a running loopback inventory without a project or starting models', async () => {
+  const { createServer } = await import('node:http');
+  const { once } = await import('node:events');
+  const { execFile } = await import('node:child_process');
+  const { promisify } = await import('node:util');
+  const { fileURLToPath } = await import('node:url');
+  const dir = await mkdtemp(join(tmpdir(), 'sudus-model-cli-'));
+  const calls = [];
+  const server = createServer((req, res) => {
+    calls.push([req.method, req.url]);
+    res.setHeader('Content-Type', 'application/json');
+    res.end(JSON.stringify({ data: [
+      modelCard('future-model'), modelCard('text-model', 'unloaded', 'text'),
+      modelCard('partial-model', 'incomplete'), { ...modelCard('failed-model'), status: { value: 'unloaded', failed: true } },
+    ] }));
+  });
+  try {
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    const endpoint = 'http://127.0.0.1:' + server.address().port + '/v1/systemone';
+    const cli = fileURLToPath(new URL('../bin/sudus.mjs', import.meta.url));
+    const env = { ...process.env, XDG_CONFIG_HOME: dir };
+    const run = (...args) => promisify(execFile)(process.execPath, [cli, 'models', ...args], { cwd: dir, env });
+    const result = await run('--endpoint', endpoint);
+    assert.deepEqual(JSON.parse(result.stdout), [{ endpoint, model: 'future-model', status: 'unloaded' }]);
+    assert.deepEqual(calls, [['GET', '/v1/models']]);
+    await assert.rejects(run('--endpoint'), e => e.code === 1);
+    await assert.rejects(run('--endpoint', 'http://external.invalid/v1/systemone'), e => e.code === 1);
+    assert.equal(calls.length, 1);
+  } finally {
+    server.close();
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('router tolerates a transient inventory timeout during model startup', async () => fixture(async fx => {
+  const svc = routerService();
+  let interrupted = false;
+  const fetchImpl = async (url, init) => {
+    if (new URL(url).pathname === '/v1/models' && !interrupted &&
+        svc.calls.some(call => call[0] === '/models/load')) {
+      interrupted = true;
+      throw new Error('inventory temporarily busy');
+    }
+    return svc.fetchImpl(url, init);
+  };
+  assert.equal(await ensureRuntime({ ...options(fx, svc), model: 'future-score-model', fetchImpl }), true);
+  assert.equal(interrupted, true);
+  assert.equal(svc.calls.filter(call => call[0] === '/models/load').length, 1);
+}, routerEntry));

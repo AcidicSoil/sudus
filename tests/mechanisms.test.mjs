@@ -5,7 +5,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { rm, chmod } from 'node:fs/promises';
 import { canonicalize, sha256 } from '../lib/canon.mjs';
-import { declare, readMechanisms, definitionDigest, reviewDigest, MechanismError, requirementDigest } from '../lib/mechanisms.mjs';
+import { declare } from '../lib/mechanisms.mjs';
+import { readMechanisms, definitionDigest, reviewDigest, MechanismError, requirementDigest } from '../lib/mechanism-state.mjs';
 import { project, declared, DEFINITION } from './helpers/mechanism-fixture.mjs';
 
 test('declare writes one canonical file with two separately digested parts', async () => {
@@ -100,7 +101,8 @@ test('readMechanisms refuses a malformed definition shape, naming the file, with
   await assert.rejects(readMechanisms(repo.cwd), (e) => e instanceof MechanismError && !e.message.startsWith('sudus: ') && /broken\.json/.test(e.message));
 });
 
-import { reviewMechanism, reviewBinds } from '../lib/mechanisms.mjs';
+import { reviewMechanism } from '../lib/mechanisms.mjs';
+import { reviewBinds } from '../lib/mechanism-state.mjs';
 import { check } from '../lib/check.mjs';
 import { readLog } from '../lib/records.mjs';
 
@@ -117,7 +119,7 @@ test('review mechanism binds the requirement to the definition and text digests 
   await reviewMechanism(repo.cwd, 'greeter', 'DEMO-001', sha);
   const { greeter } = await readMechanisms(repo.cwd);
   const { textDigest } = await requirementDigest(repo.cwd, 'DEMO-001');
-  const { detectionDigest } = await import('../lib/mechanisms.mjs');
+  const { detectionDigest } = await import("../lib/mechanism-state.mjs");
   assert.deepEqual(greeter.review, { 'DEMO-001': { definitionDigest: greeter.definitionDigest, detectionDigest: detectionDigest(greeter.definition), textDigest, failReceipt: sha } });
   assert.equal(reviewBinds(greeter, 'DEMO-001', textDigest), true);
   assert.equal(reviewBinds(greeter, 'DEMO-001', 'sha256:' + '0'.repeat(64)), false);
@@ -310,7 +312,7 @@ test('finding 4: applyTouch reports an unclaimable touch for a REQ no mechanism 
 
 // Spec revision 10, part B: which reviews a redeclare keeps.
 test('carriedReviews keeps a review whose command, working directory and results mode are unchanged, including one written before revision 10', async () => {
-  const { carriedReviews, definitionDigest, detectionDigest, reviewHolds } = await import('../lib/mechanisms.mjs');
+  const { carriedReviews, definitionDigest, detectionDigest, reviewHolds } = await import("../lib/mechanism-state.mjs");
   const def = { command: 'node check.mjs', cwd: '.', inputs: ['src/a.mjs'], documents: [], requirements: ['APP-001', 'APP-002'], results: 'per-requirement', identity: { tools: {}, env: [], image: null } };
   const entry = (d, review) => ({ definition: d, definitionDigest: definitionDigest(d), review });
   const legacy = { definitionDigest: definitionDigest(def), textDigest: 'sha256:t1', failReceipt: 'f1' };
@@ -330,7 +332,7 @@ test('carriedReviews keeps a review whose command, working directory and results
 // every older fail receipt unusable, and wake still named it. The receipt's detection now comes from
 // the entry, a review accepted against its definition, or the mechanism file's committed history.
 import { SPEC, CHECK } from './helpers/mechanism-fixture.mjs';
-import { usableFailReceipt } from '../lib/mechanisms.mjs';
+import { usableFailReceipt } from '../lib/mechanism-state.mjs';
 
 async function twoRequirementGreeter() {
   const repo = await project();

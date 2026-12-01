@@ -179,7 +179,7 @@ test('treeIdentityReadOnly matches git write-tree for names whose UTF-16 and byt
 // byte order) cannot drift apart again unseen. The read-only identity must equal git write-tree.
 test('one set of awkward names reads alike through the tree builders, listTree and workspaceDelta (issue #58)', async (t) => {
   const repo = await makeRepo(); t.after(repo.remove);
-  const { workspaceDelta } = await import('../lib/scope.mjs');
+  const { workspaceDelta } = await import("../lib/scope.mjs");
   const files = ['plain.txt', 'tab\tname.txt', 'new\nline.txt', '"quoted".txt', ' leading space.txt', 'caf\u00e9.txt', '\ue000.txt', '\u{1f600}.txt', 'foo.txt', 'foo/inner.txt', 'foo-bar.txt', 'dir/sub/deep.txt', 'exec.sh'];
   for (const p of files) await repo.write(p, `content of ${JSON.stringify(p)}\n`);
   await chmod(join(repo.dir, 'exec.sh'), 0o755);

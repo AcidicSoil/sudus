@@ -1,6 +1,6 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateDraft, draftDigest, parseConcern, DraftError } from '../lib/escalate.mjs';
+import { validateDraft, draftDigest, parseConcern, DraftError } from '../lib/escalation-state.mjs';
 
 export const draft = (over = {}) => ({
   commitment: 'first', concerns: ['DEMO-001'],
@@ -60,7 +60,8 @@ test('unknown keys, missing keys, an empty concern list and malformed tokens are
 import { loopRepo } from './helpers/loop.mjs';
 import { readLog, decodeRecord, KINDS, appendRecord } from '../lib/records.mjs';
 import { catCommit } from '../lib/gitx.mjs';
-import { escalate, escalationsFor } from '../lib/escalate.mjs';
+import { escalate } from '../lib/escalate.mjs';
+import { escalationsFor } from '../lib/escalation-state.mjs';
 
 test('escalate writes an escalation record targeted at the commitment with the five fields, joined concerns and evaluation', async () => {
   for (const k of ['escalation', 'answer', 'reply']) assert.ok(KINDS.has(k), `${k} is a log kind`);
@@ -100,7 +101,7 @@ test('escalate refuses a decision: concern that names no decision in the ADR', a
   assert.match(await escalate(r.cwd, draft({ concerns: [`decision:${id}`] })), /^[0-9a-f]{40}$/);
 });
 
-import { readAdr } from '../lib/adr.mjs';
+import { readAdr } from '../lib/adr-state.mjs';
 import { decideConsequential, escalateConsequential } from '../lib/escalate.mjs';
 
 // Plan 16, Task 4 fix round 1 (Important #1): escalateWithRoute (and its constant `route: 'developer'`
@@ -130,10 +131,11 @@ test('sudus decide --consequential still refuses a malformed draft or an out-of-
   await assert.rejects(decideConsequential(r.cwd, draft()), /no measurement/);
 });
 
-import { answer, escalationState, unanswered } from '../lib/escalate.mjs';
+import { answer } from '../lib/escalate.mjs';
+import { escalationState, unanswered } from '../lib/escalation-state.mjs';
 import { describeEvidence, verifyEvidence } from '../lib/auth.mjs';
 import { loadSettings } from '../lib/settings.mjs';
-import { ADR_PATH, AdrError } from '../lib/adr.mjs';
+import { ADR_PATH, AdrError } from '../lib/adr-state.mjs';
 import { appendFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -357,7 +359,8 @@ test('reply names the open ask; after it the escalation awaits the developer aga
   assert.equal(escalationState(await r.log(), esc).final.payload.text, 'Fourteen days.');
 });
 
-import { escalate as escalateDraft, disputes } from '../lib/escalate.mjs';
+import { escalate as escalateDraft } from '../lib/escalate.mjs';
+import { disputes } from '../lib/escalation-state.mjs';
 
 // Sudus 4.0.0 removed `sudus dispute`: the builder declines a finding itself. An escalation may
 // still name a finding when the builder chooses to ask, and the developer's ok closes it.
@@ -399,7 +402,7 @@ test('an instead answer keeps the dispute open: it directs the resolution but do
   assert.equal(disputes(await r.log(), rev, 1), null);
 });
 
-import { concerns, escalatedRequirement } from '../lib/escalate.mjs';
+import { concerns, escalatedRequirement } from '../lib/escalation-state.mjs';
 
 test('an escalation concerning a requirement is found by identifier, answered or not', async () => {
   const r = await loopRepo({ reqs: ['DEMO-001', 'DEMO-002'] });
@@ -742,7 +745,7 @@ test('a draft that repeats a concern token is refused', () => {
 // record before it, a scan of the log each time, so its work grew with the square of the log. The
 // work is counted as reads of each record's kind and sha, which the scans read first.
 test('waitedBy reads the log a bounded number of times, however far the ok sits from the escalation', async () => {
-  const { waitedBy } = await import('../lib/escalate.mjs');
+  const { waitedBy } = await import("../lib/escalation-state.mjs");
   let reads = 0;
   const hex = (n) => n.toString(16).padStart(40, '0');
   const rec = (sha, kind, payload) => ({ get sha() { reads++; return sha; }, get kind() { reads++; return kind; }, target: '-', payload });
@@ -762,7 +765,7 @@ test('waitedBy reads the log a bounded number of times, however far the ok sits 
 // Reads of each record's kind and sha are counted at k and 2k items: one pass per call doubles
 // them, a scan per item quadruples them, whatever the constant.
 test('unanswered and itemHolds read the log in proportion to its length, not its items times its length', async () => {
-  const { unanswered, itemHolds, retiredBy, waitedBy } = await import('../lib/escalate.mjs');
+  const { unanswered, itemHolds, retiredBy, waitedBy } = await import("../lib/escalation-state.mjs");
   let reads = 0;
   const hex = (n) => n.toString(16).padStart(40, '0');
   const rec = (sha, kind, payload) => ({ get sha() { reads++; return sha; }, get kind() { reads++; return kind; }, target: '-', payload });

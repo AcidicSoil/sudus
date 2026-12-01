@@ -221,7 +221,7 @@ test('the former command name runs the same kernel, and CAIRN_SIGNATURE still su
 // schema error on log_head; and the CAS hint compared the failing ref with the Sudus-layout log.
 test('measure captures the former layout\'s log head, and a CAS race on its log gets the retry hint', async (t) => {
   const { measure } = await import('../lib/evaluate.mjs');
-  const { cliMessage } = await import('../lib/escalate.mjs');
+  const { cliMessage } = await import("../lib/escalate.mjs");
   const { CasError } = await import('../lib/gitx.mjs');
   const dims = () => ({ evidence: 0.2, reach: 0.2, contract: 0.2, surface: 0.2, ambiguity: 0.2 });
   const r = await loopRepo({ layout: 'cairn', settings: { data: ['migrations/**'], inference: { enabled: true, backend: 'verdict', endpoint: 'http://127.0.0.1:8011/v1/systemone', model: 'verdict-151m-d2528239', weights: dims(), agent_ceiling: 0.35, confidence_floors: dims(), min_calibration_agent_predictions: 60, request_cap_bytes: 48000 } } });
@@ -304,7 +304,8 @@ test('after migrate, the moved mechanism files are not scope breaches at the nex
 // file and every mechanism definition read as protected or reserved changes the decision made, and
 // realize escalated them to the developer. A definition redeclared after the move no longer
 // matched the base bytes issue #7 compared with, so even its deletion stopped.
-import { decide, readAdr } from '../lib/adr.mjs';
+import { decide } from '../lib/adr.mjs';
+import { readAdr } from '../lib/adr-state.mjs';
 import { realize, RealizationError } from '../lib/commitment.mjs';
 
 test('after migrate, a decision made before the move realizes without stopping on the moved files', async (t) => {

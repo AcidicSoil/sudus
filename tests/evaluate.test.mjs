@@ -78,7 +78,8 @@ describe('policy constants and digests', () => {
 import { kernelFacts, floorReasons, authorityProjection } from '../lib/evaluate.mjs';
 import { makeProject } from './helpers/repo.mjs';
 import { loopRepo } from './helpers/loop.mjs';
-import { appendDecision, adrDigest } from '../lib/adr.mjs';
+import { appendDecision } from '../lib/adr.mjs';
+import { adrDigest } from '../lib/adr-state.mjs';
 
 // A hand-built kernelFacts() result, for floorReasons/authorityProjection unit tests that do not
 // need a real repository. kernelFacts() itself is exercised separately below, against a real
@@ -1161,9 +1162,9 @@ describe('measure()', () => {
     assert.equal(log.at(-1).payload.reason, r.reason);
     assert.equal(log.at(-3).payload.request_digest, requestDigest(requests[0]), 'the intent fixes the digest of the request sent');
     // The agent can now record the decision itself, as the working agreement's Consequential step says.
-    const { decideConsequential } = await import('../lib/escalate.mjs');
+    const { decideConsequential } = await import("../lib/escalate.mjs");
     await assert.doesNotReject(decideConsequential(cwd, draft()));
-    const { readAdr } = await import('../lib/adr.mjs');
+    const { readAdr } = await import("../lib/adr-state.mjs");
     assert.equal((await readAdr(cwd)).at(-1).evaluation, r.measurementSha);
   });
   test('a request still over the cap with the concerns\' requirement text only is unavailable oversize and says so (issue #69)', async () => {

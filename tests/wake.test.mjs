@@ -761,7 +761,7 @@ test('an unrealized Consequential decision is build until a realized line names 
 const restsOn = (r, req, title, rests_on = [req]) => appendDecision(r.cwd, { kind: 'decision', level: 'Consequential', by: 'agent', title, rests_on, wrong_if: 'the greeting changes per call', body: 'Keep the greeting in memory.', base_snap: r.startSnapshot, evaluation: null, interfaces: [] }, { command: 'decide' });
 async function supersededWithDecision(successorReqs, rests_on = ['DEMO-001']) {
   const { realize } = await import('../lib/commitment.mjs');
-  const { readAdr } = await import('../lib/adr.mjs');
+  const { readAdr } = await import("../lib/adr-state.mjs");
   const r = await loopRepo({ reqs: ['DEMO-001', 'DEMO-002'] });
   const id = await restsOn(r, 'DEMO-001', 'Cache the greeting', rests_on);
   await r.commit('record decision');
@@ -833,7 +833,7 @@ test('an item closes only a decision sudus item --decision could move, and two m
   const mine = await restsOn(r, 'DEMO-002', 'Greet in one place');
   await r.commit('record a decision under second');
   await item(r.cwd, { kind: 'backlog', slug: 'skip-own', source: 'DEMO-002', body: 'Skip my own decision.', decision: mine });
-  const ids = (await import('../lib/adr.mjs')).unbuiltDecisions;
+  const ids = (await import("../lib/adr-state.mjs")).unbuiltDecisions;
   const st = await readState(r.cwd);
   assert.deepEqual(ids(st.adr, st.log, st.set).map((u) => u.line.id), [id, mine]);
   assert.ok((await doneRule(st)).failed.includes('obligations'));
@@ -1111,7 +1111,7 @@ test('under a commitment that owns the requirement, a stale pass after a recorde
 // every review. The frozen contract is not amended (invariant 49): wake names the exit.
 test('Agreed text revised under an open commitment is supersede, not review mechanism forever', async () => {
   const { check } = await import('../lib/check.mjs');
-  const { reviewMechanism } = await import('../lib/mechanisms.mjs');
+  const { reviewMechanism } = await import("../lib/mechanisms.mjs");
   const { authorize } = await import('../lib/auth.mjs');
   const r = await loopRepo();
   await r.passReq('DEMO-001');
