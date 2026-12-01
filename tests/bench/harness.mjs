@@ -9,8 +9,8 @@ import { buildLedgerProject } from './build.mjs';
 import { scoreRun, renderResultsMd } from './scoring.mjs';
 import { readLog } from '../../lib/records.mjs';
 import { loadSettings } from '../../lib/settings.mjs';
-import { policyDigest } from '../../lib/evaluate.mjs';
-import { loadDataset } from '../../lib/evaluator-dataset.mjs';
+import { policyDigest } from '../../lib/workflow/evaluate.mjs';
+import { loadDataset } from '../../lib/inference/evaluator-dataset.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(HERE, '..', '..');

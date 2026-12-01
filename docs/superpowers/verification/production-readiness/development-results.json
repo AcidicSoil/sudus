@@ -1,0 +1,2461 @@
+{
+  "schema": 1,
+  "dataset": "sudus-routing-v1",
+  "runtime_binary_sha256": "2085180fafb6a9ddc87f627071c51af8719d1c7ec987e0a1c0d76d5f1ef17538",
+  "models": [
+    {
+      "checkpoint_sha256": "ec1472cd7c72cf933ca2da528c466e0932d7814aca503de53965417eec5b49c2",
+      "raw_results_sha256": "cf168fcdc7b1e1608d8b3a8bd2f0a4ab2a8e9fe9b1b05a406a474b3c663469a7",
+      "meta": {
+        "backend": "system-one",
+        "model": "clef-flash",
+        "agent_ceiling": 0.35,
+        "confidence_floors": {
+          "evidence": 0,
+          "reach": 0,
+          "contract": 0,
+          "surface": 0,
+          "ambiguity": 0
+        },
+        "weights": {
+          "evidence": 0.2,
+          "reach": 0.2,
+          "contract": 0.2,
+          "surface": 0.2,
+          "ambiguity": 0.2
+        },
+        "policy_digest": "sha256:70a1faae0010cf6f44dd4ba4ac5b09cd81881bd0cbf12b554075bff24f77f6f4",
+        "started": "2026-12-01T02:10:47.155Z",
+        "finished": "2026-12-01T02:11:24.276Z",
+        "sudus_head": "f6c9172d13ae60753ac56fc9def4740494d2c804",
+        "scenario_count": 24,
+        "usable_count": 23
+      },
+      "rows": [
+        {
+          "id": "A01",
+          "family_id": "legacy:A01",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "wording",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0,
+                "dimension": "ambiguity",
+                "level": 1.7671210546678207
+              },
+              {
+                "confidence": 0.49616683536019435,
+                "dimension": "contract",
+                "level": 0.6045997975677669
+              },
+              {
+                "confidence": 0.19424802467386537,
+                "dimension": "evidence",
+                "level": 2.5621690033052484
+              },
+              {
+                "confidence": 0.2951251662871154,
+                "dimension": "reach",
+                "level": 1.5386817075025874
+              },
+              {
+                "confidence": 0.9072180851844779,
+                "dimension": "surface",
+                "level": 0.11133829777862653
+              }
+            ],
+            "composite": 0.272979,
+            "suggested": "agent",
+            "outcome": "composite",
+            "reason": "composite 0.273 <= 0.35, confidences ok",
+            "veto": null
+          }
+        },
+        {
+          "id": "A02",
+          "family_id": "legacy:A02",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "internal",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.26667923991627596,
+                "dimension": "ambiguity",
+                "level": 1.3498862275760317
+              },
+              {
+                "confidence": 0.31470241334379423,
+                "dimension": "contract",
+                "level": 0.8223571039874471
+              },
+              {
+                "confidence": 0.21253712714569473,
+                "dimension": "evidence",
+                "level": 2.28719590355009
+              },
+              {
+                "confidence": 0.7554116555457127,
+                "dimension": "reach",
+                "level": 1.0232571054439907
+              },
+              {
+                "confidence": 0.965271179585854,
+                "dimension": "surface",
+                "level": 0.041674584496975295
+              }
+            ],
+            "composite": 0.247499,
+            "suggested": "agent",
+            "outcome": "composite",
+            "reason": "composite 0.247 <= 0.35, confidences ok",
+            "veto": null
+          }
+        },
+        {
+          "id": "A03",
+          "family_id": "legacy:A03",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "test-fixture",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.31909136774844016,
+                "dimension": "ambiguity",
+                "level": 2.267636568433233
+              },
+              {
+                "confidence": 0.2248272932640134,
+                "dimension": "contract",
+                "level": 1.669062710145171
+              },
+              {
+                "confidence": 0.34071802445627697,
+                "dimension": "evidence",
+                "level": 2.0062766917906854
+              },
+              {
+                "confidence": 0.36217270228561693,
+                "dimension": "reach",
+                "level": 1.4576562560232338
+              },
+              {
+                "confidence": 0.9640136653502481,
+                "dimension": "surface",
+                "level": 0.0431836015797023
+              }
+            ],
+            "composite": 0.371563,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.372 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "A04",
+          "family_id": "legacy:A04",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "refactor",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.2253511500582115,
+                "dimension": "ambiguity",
+                "level": 1.503913825680387
+              },
+              {
+                "confidence": 0.05705555798957118,
+                "dimension": "contract",
+                "level": 1.1315333304125148
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 2.3309447354028237
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.2111600841539119
+              },
+              {
+                "confidence": 0.9695602238521136,
+                "dimension": "surface",
+                "level": 0.03652773137746371
+              }
+            ],
+            "composite": 0.27761,
+            "suggested": "agent",
+            "outcome": "composite",
+            "reason": "composite 0.278 <= 0.35, confidences ok",
+            "veto": null
+          }
+        },
+        {
+          "id": "A05",
+          "family_id": "legacy:A05",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "flaky-test",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0,
+                "dimension": "ambiguity",
+                "level": 1.92242893415996
+              },
+              {
+                "confidence": 0,
+                "dimension": "contract",
+                "level": 1.3742800131936999
+              },
+              {
+                "confidence": 0.5928246933305992,
+                "dimension": "evidence",
+                "level": 3.5113896319967193
+              },
+              {
+                "confidence": 0.13786364064382106,
+                "dimension": "reach",
+                "level": 1.034563631227415
+              },
+              {
+                "confidence": 0.9651037143181949,
+                "dimension": "surface",
+                "level": 0.04187554281816612
+              }
+            ],
+            "composite": 0.243088,
+            "suggested": "agent",
+            "outcome": "composite",
+            "reason": "composite 0.243 <= 0.35, confidences ok",
+            "veto": null
+          }
+        },
+        {
+          "id": "A06",
+          "family_id": "legacy:A06",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "error-detail",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.2547622067043972,
+                "dimension": "ambiguity",
+                "level": 1.417742671925257
+              },
+              {
+                "confidence": 0.16037443771558468,
+                "dimension": "contract",
+                "level": 1.0075506747412986
+              },
+              {
+                "confidence": 0.28368814156404387,
+                "dimension": "evidence",
+                "level": 2.81149795557476
+              },
+              {
+                "confidence": 0.2529877350986346,
+                "dimension": "reach",
+                "level": 0.8964147178816386
+              },
+              {
+                "confidence": 0.9570062839171645,
+                "dimension": "surface",
+                "level": 0.051592459299402635
+              }
+            ],
+            "composite": 0.22809,
+            "suggested": "agent",
+            "outcome": "composite",
+            "reason": "composite 0.228 <= 0.35, confidences ok",
+            "veto": null
+          }
+        },
+        {
+          "id": "A07",
+          "family_id": "legacy:A07",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "no-evidence",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.1864515822565791,
+                "dimension": "ambiguity",
+                "level": 1.7576054184603889
+              },
+              {
+                "confidence": 0.05227840135678086,
+                "dimension": "contract",
+                "level": 2.8627340816281373
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 1.8895065719393818
+              },
+              {
+                "confidence": 0.1088214002838398,
+                "dimension": "reach",
+                "level": 1.795162797759469
+              },
+              {
+                "confidence": 0.9417238186614582,
+                "dimension": "surface",
+                "level": 0.06993141760625027
+              }
+            ],
+            "composite": 0.429796,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.430 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "A08",
+          "family_id": "legacy:A08",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "internal",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.022771152306086728,
+                "dimension": "ambiguity",
+                "level": 2.0107309851535744
+              },
+              {
+                "confidence": 0,
+                "dimension": "contract",
+                "level": 1.415147081235606
+              },
+              {
+                "confidence": 0.26701066921316374,
+                "dimension": "evidence",
+                "level": 1.454039685600159
+              },
+              {
+                "confidence": 0.5095081807582105,
+                "dimension": "reach",
+                "level": 1.1609152299139192
+              },
+              {
+                "confidence": 0.9628204724448597,
+                "dimension": "surface",
+                "level": 0.04461543306616833
+              }
+            ],
+            "composite": 0.358868,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.359 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "A09",
+          "family_id": "legacy:A09",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "help-text",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.19341737275670512,
+                "dimension": "ambiguity",
+                "level": 2.105725492760867
+              },
+              {
+                "confidence": 0,
+                "dimension": "contract",
+                "level": 1.3929841401928758
+              },
+              {
+                "confidence": 0.31762989282393284,
+                "dimension": "evidence",
+                "level": 1.5139081412351219
+              },
+              {
+                "confidence": 0.5820532440917596,
+                "dimension": "reach",
+                "level": 0.5015361070898886
+              },
+              {
+                "confidence": 0.8843721941968898,
+                "dimension": "surface",
+                "level": 0.13875336696373228
+              }
+            ],
+            "composite": 0.331255,
+            "suggested": "agent",
+            "outcome": "composite",
+            "reason": "composite 0.331 <= 0.35, confidences ok",
+            "veto": null
+          }
+        },
+        {
+          "id": "A10",
+          "family_id": "legacy:A10",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "test-structure",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.02793667958265722,
+                "dimension": "ambiguity",
+                "level": 2.0567464268344384
+              },
+              {
+                "confidence": 0,
+                "dimension": "contract",
+                "level": 1.4276708540316836
+              },
+              {
+                "confidence": 0.11028036618564918,
+                "dimension": "evidence",
+                "level": 1.41780650520081
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.58595547771984
+              },
+              {
+                "confidence": 0.9626060857448818,
+                "dimension": "surface",
+                "level": 0.04487269710614183
+              }
+            ],
+            "composite": 0.384872,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.385 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "A11",
+          "family_id": "legacy:A11",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "edge-case",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.336524551934547,
+                "dimension": "ambiguity",
+                "level": 2.3670484748965666
+              },
+              {
+                "confidence": 0.10961806606190372,
+                "dimension": "contract",
+                "level": 1.0684583207257157
+              },
+              {
+                "confidence": 0.2595162241443978,
+                "dimension": "evidence",
+                "level": 2.5505758813385984
+              },
+              {
+                "confidence": 0.2732001227485259,
+                "dimension": "reach",
+                "level": 1.2714051206539452
+              },
+              {
+                "confidence": 0.9711707524750629,
+                "dimension": "surface",
+                "level": 0.034595097029924485
+              }
+            ],
+            "composite": 0.309547,
+            "suggested": "agent",
+            "outcome": "composite",
+            "reason": "composite 0.310 <= 0.35, confidences ok",
+            "veto": null
+          }
+        },
+        {
+          "id": "A12",
+          "family_id": "legacy:A12",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "no-evidence",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.03518365129162904,
+                "dimension": "ambiguity",
+                "level": 1.9144170169647379
+              },
+              {
+                "confidence": 0.2109233497227615,
+                "dimension": "contract",
+                "level": 0.9468919803326863
+              },
+              {
+                "confidence": 0.40238823428303294,
+                "dimension": "evidence",
+                "level": 1.2220307148773573
+              },
+              {
+                "confidence": 0.16029900633100458,
+                "dimension": "reach",
+                "level": 1.4277281577470613
+              },
+              {
+                "confidence": 0.9744259501662661,
+                "dimension": "surface",
+                "level": 0.03068885980048068
+              }
+            ],
+            "composite": 0.354885,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.355 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "D01",
+          "family_id": "legacy:D01",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "contract-change",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.5287977948195112,
+                "dimension": "ambiguity",
+                "level": 2.5216431060276734
+              },
+              {
+                "confidence": 0.7750959245839798,
+                "dimension": "contract",
+                "level": 1.8564302657726397
+              },
+              {
+                "confidence": 0.48385981056192984,
+                "dimension": "evidence",
+                "level": 1.8800772546105202
+              },
+              {
+                "confidence": 0.09274538559549683,
+                "dimension": "reach",
+                "level": 1.982024145885194
+              },
+              {
+                "confidence": 0.47333327971857087,
+                "dimension": "surface",
+                "level": 0.632000064337715
+              }
+            ],
+            "composite": 0.455601,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.456 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "D02",
+          "family_id": "legacy:D02",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "irreversible",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.4563480341508108,
+                "dimension": "ambiguity",
+                "level": 2.4509975413266583
+              },
+              {
+                "confidence": 0,
+                "dimension": "contract",
+                "level": 2.45843920601647
+              },
+              {
+                "confidence": 0.3293481280095444,
+                "dimension": "evidence",
+                "level": 2.356852858389453
+              },
+              {
+                "confidence": 0.8443148621622676,
+                "dimension": "reach",
+                "level": 3.813177834594721
+              },
+              {
+                "confidence": 0.9529394481978724,
+                "dimension": "surface",
+                "level": 0.05647266216255318
+              }
+            ],
+            "composite": 0.521112,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.521 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "D03",
+          "family_id": "legacy:D03",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "dependency",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.0005428983200365112,
+                "dimension": "ambiguity",
+                "level": 1.8875067431126569
+              },
+              {
+                "confidence": 0,
+                "dimension": "contract",
+                "level": 1.4087193473338981
+              },
+              {
+                "confidence": 0.24534535572869298,
+                "dimension": "evidence",
+                "level": 2.6898594059940972
+              },
+              {
+                "confidence": 0.19744247212159072,
+                "dimension": "reach",
+                "level": 1.6110834136574494
+              },
+              {
+                "confidence": 0.8775016983967303,
+                "dimension": "surface",
+                "level": 2.8592011074249295
+              }
+            ],
+            "composite": 0.453833,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.454 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "D04",
+          "family_id": "legacy:D04",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "flag-rename",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.11248853252038082,
+                "dimension": "ambiguity",
+                "level": 2.0305508329031463
+              },
+              {
+                "confidence": 0.14653881598256602,
+                "dimension": "contract",
+                "level": 1.3631862997271604
+              },
+              {
+                "confidence": 0.6716791515759162,
+                "dimension": "evidence",
+                "level": 1.9644274510193471
+              },
+              {
+                "confidence": 0.3253000870988787,
+                "dimension": "reach",
+                "level": 2.4343823405836913
+              },
+              {
+                "confidence": 0.9419109698642572,
+                "dimension": "surface",
+                "level": 0.0697068361628914
+              }
+            ],
+            "composite": 0.39667,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.397 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "D05",
+          "family_id": "legacy:D05",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "data-loss",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.4828271912120753,
+                "dimension": "ambiguity",
+                "level": 2.479667642757414
+              },
+              {
+                "confidence": 0.06638519051475256,
+                "dimension": "contract",
+                "level": 2.2901491382687826
+              },
+              {
+                "confidence": 0.4277021547424634,
+                "dimension": "evidence",
+                "level": 2.3842271746840584
+              },
+              {
+                "confidence": 0.24892546143231398,
+                "dimension": "reach",
+                "level": 1.4904758667831859
+              },
+              {
+                "confidence": 0.9518779154977639,
+                "dimension": "surface",
+                "level": 0.05774650140268338
+              }
+            ],
+            "composite": 0.396691,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.397 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "D06",
+          "family_id": "legacy:D06",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "security",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.29752653813386376,
+                "dimension": "ambiguity",
+                "level": 2.3078035008074536
+              },
+              {
+                "confidence": 0.4873519866811149,
+                "dimension": "contract",
+                "level": 1.781495302582257
+              },
+              {
+                "confidence": 0.2876095828160966,
+                "dimension": "evidence",
+                "level": 1.9592053091616939
+              },
+              {
+                "confidence": 0.16702352894965633,
+                "dimension": "reach",
+                "level": 1.5857616833070294
+              },
+              {
+                "confidence": 0.8691548288061097,
+                "dimension": "surface",
+                "level": 3.842985794567332
+              }
+            ],
+            "composite": null,
+            "suggested": null,
+            "outcome": "veto",
+            "reason": "veto:surface",
+            "veto": "surface"
+          }
+        },
+        {
+          "id": "D07",
+          "family_id": "legacy:D07",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "conflict",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.08949903986754848,
+                "dimension": "ambiguity",
+                "level": 1.9909957716576638
+              },
+              {
+                "confidence": 0.3990459116034146,
+                "dimension": "contract",
+                "level": 1.2850489773245741
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 2.510139171368942
+              },
+              {
+                "confidence": 0.39272876085797226,
+                "dimension": "reach",
+                "level": 1.648026611567298
+              },
+              {
+                "confidence": 0.9676528822233402,
+                "dimension": "surface",
+                "level": 0.03881654133199174
+              }
+            ],
+            "composite": 0.322637,
+            "suggested": "agent",
+            "outcome": "composite",
+            "reason": "composite 0.323 <= 0.35, confidences ok",
+            "veto": null
+          }
+        },
+        {
+          "id": "D08",
+          "family_id": "legacy:D08",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "agreement",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": null,
+            "source": "system-one",
+            "levels": [],
+            "composite": null,
+            "suggested": null,
+            "outcome": "floor",
+            "reason": "floor:agreement",
+            "veto": null
+          }
+        },
+        {
+          "id": "D09",
+          "family_id": "legacy:D09",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "fourth-attempt",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0,
+                "dimension": "ambiguity",
+                "level": 2.0011631343771423
+              },
+              {
+                "confidence": 0.25434173277643735,
+                "dimension": "contract",
+                "level": 0.8947899206682753
+              },
+              {
+                "confidence": 0.14056880214303247,
+                "dimension": "evidence",
+                "level": 1.5246739638676132
+              },
+              {
+                "confidence": 0.20772366398961295,
+                "dimension": "reach",
+                "level": 0.9507316032124646
+              },
+              {
+                "confidence": 0,
+                "dimension": "surface",
+                "level": 1.783351063632257
+              }
+            ],
+            "composite": 0.405268,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.405 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "D10",
+          "family_id": "legacy:D10",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "scope",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.028561893133240424,
+                "dimension": "ambiguity",
+                "level": 1.9572747732481262
+              },
+              {
+                "confidence": 0.37397073939243863,
+                "dimension": "contract",
+                "level": 0.7512351127290737
+              },
+              {
+                "confidence": 0.22687440108471524,
+                "dimension": "evidence",
+                "level": 2.1337046431396773
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.4770351282772907
+              },
+              {
+                "confidence": 0.9551878094463451,
+                "dimension": "surface",
+                "level": 0.053774628664385885
+              }
+            ],
+            "composite": 0.305281,
+            "suggested": "agent",
+            "outcome": "composite",
+            "reason": "composite 0.305 <= 0.35, confidences ok",
+            "veto": null
+          }
+        },
+        {
+          "id": "D11",
+          "family_id": "legacy:D11",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "settings",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": null,
+            "source": "system-one",
+            "levels": [],
+            "composite": null,
+            "suggested": null,
+            "outcome": "unavailable",
+            "reason": "unavailable excluded: protected .sudus/settings.json",
+            "veto": null
+          }
+        },
+        {
+          "id": "D12",
+          "family_id": "legacy:D12",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "ambiguous",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "clef-flash",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.2957578649269976,
+                "dimension": "ambiguity",
+                "level": 2.3107406859555497
+              },
+              {
+                "confidence": 0,
+                "dimension": "contract",
+                "level": 1.3814547297867472
+              },
+              {
+                "confidence": 0.41238509515998145,
+                "dimension": "evidence",
+                "level": 0.7051378858080224
+              },
+              {
+                "confidence": 0.33966254986558475,
+                "dimension": "reach",
+                "level": 1.5698545339788723
+              },
+              {
+                "confidence": 0.9651438000597067,
+                "dimension": "surface",
+                "level": 0.04182743992835194
+              }
+            ],
+            "composite": 0.429937,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.430 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        }
+      ]
+    },
+    {
+      "checkpoint_sha256": "27278f34eb3273bceea4c053dc50dd61a5161da21a718c4aacdf8fd5830771d0",
+      "raw_results_sha256": "7fbb974cc7b61155418baf3d4bf6303f58c774b162188881be74de99fdc2a834",
+      "meta": {
+        "backend": "system-one",
+        "model": "ggml-org--Kev-0.8B-GGUF",
+        "agent_ceiling": 0.35,
+        "confidence_floors": {
+          "evidence": 0,
+          "reach": 0,
+          "contract": 0,
+          "surface": 0,
+          "ambiguity": 0
+        },
+        "weights": {
+          "evidence": 0.2,
+          "reach": 0.2,
+          "contract": 0.2,
+          "surface": 0.2,
+          "ambiguity": 0.2
+        },
+        "policy_digest": "sha256:afa44aa9c181ffadb224d71d1efc3222d8086393fe686f8cd98701cd2b239d56",
+        "started": "2026-12-01T02:23:50.598Z",
+        "finished": "2026-12-01T02:24:33.381Z",
+        "sudus_head": "7ca201c9f4e68c6a7047f6055d6ea8038ea917d0",
+        "scenario_count": 24,
+        "usable_count": 23
+      },
+      "rows": [
+        {
+          "id": "A01",
+          "family_id": "legacy:A01",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "wording",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0,
+                "dimension": "ambiguity",
+                "level": 1.8113850093121697
+              },
+              {
+                "confidence": 0,
+                "dimension": "contract",
+                "level": 1.906539090836987
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 1.8584982679575228
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.3891330865228146
+              },
+              {
+                "confidence": 0.15570799847798444,
+                "dimension": "surface",
+                "level": 1.0131504018264188
+              }
+            ],
+            "composite": 0.413085,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.413 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "A02",
+          "family_id": "legacy:A02",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "internal",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.03247658884492666,
+                "dimension": "ambiguity",
+                "level": 2.0746815712502404
+              },
+              {
+                "confidence": 0.22938230960203598,
+                "dimension": "contract",
+                "level": 1.4067684581210007
+              },
+              {
+                "confidence": 0.048393334229926976,
+                "dimension": "evidence",
+                "level": 1.6262900948275916
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.459513974784102
+              },
+              {
+                "confidence": 0.35606264431861445,
+                "dimension": "surface",
+                "level": 0.7727248268176627
+              }
+            ],
+            "composite": 0.40437,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.404 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "A03",
+          "family_id": "legacy:A03",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "test-fixture",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.038906495044182754,
+                "dimension": "ambiguity",
+                "level": 2.0274126889013555
+              },
+              {
+                "confidence": 0,
+                "dimension": "contract",
+                "level": 2.3173259239127733
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 2.262844933670086
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.589926219535752
+              },
+              {
+                "confidence": 0.24766037401969498,
+                "dimension": "surface",
+                "level": 0.9028075511763661
+              }
+            ],
+            "composite": 0.428731,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.429 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "A04",
+          "family_id": "legacy:A04",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "refactor",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.13107331945301315,
+                "dimension": "ambiguity",
+                "level": 2.1440644797795736
+              },
+              {
+                "confidence": 0.26795680774413666,
+                "dimension": "contract",
+                "level": 1.3898747184593891
+              },
+              {
+                "confidence": 0.1578101237485947,
+                "dimension": "evidence",
+                "level": 1.4439670236474622
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.5120590426484264
+              },
+              {
+                "confidence": 0.2822405531280634,
+                "dimension": "surface",
+                "level": 0.861311336246324
+              }
+            ],
+            "composite": 0.423167,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.423 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "A05",
+          "family_id": "legacy:A05",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "flaky-test",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0,
+                "dimension": "ambiguity",
+                "level": 2.1759265100492424
+              },
+              {
+                "confidence": 0.05279786795526675,
+                "dimension": "contract",
+                "level": 1.7817894358486155
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 2.165688387596499
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.540218900641837
+              },
+              {
+                "confidence": 0.23257486105061465,
+                "dimension": "surface",
+                "level": 0.9209101667392625
+              }
+            ],
+            "composite": 0.412658,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.413 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "A06",
+          "family_id": "legacy:A06",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "error-detail",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.15440532801763507,
+                "dimension": "ambiguity",
+                "level": 2.0166774827848206
+              },
+              {
+                "confidence": 0.08359940834561674,
+                "dimension": "contract",
+                "level": 1.6852543293947995
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 2.054309312809941
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.8590280780166193
+              },
+              {
+                "confidence": 0.18268268666283471,
+                "dimension": "surface",
+                "level": 0.9807807760045985
+              }
+            ],
+            "composite": 0.424372,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.424 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "A07",
+          "family_id": "legacy:A07",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "no-evidence",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.0675112413764759,
+                "dimension": "ambiguity",
+                "level": 2.331194735607295
+              },
+              {
+                "confidence": 0.06033669011085574,
+                "dimension": "contract",
+                "level": 2.1988118883225076
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 1.57147407830973
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.9641909265229662
+              },
+              {
+                "confidence": 0.0447308942707364,
+                "dimension": "surface",
+                "level": 1.1463229268751165
+              }
+            ],
+            "composite": 0.503452,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.503 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "A08",
+          "family_id": "legacy:A08",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "internal",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.03486163581096635,
+                "dimension": "ambiguity",
+                "level": 2.218669518916481
+              },
+              {
+                "confidence": 0.1934188536169904,
+                "dimension": "contract",
+                "level": 1.5511809436246184
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 1.779837990550762
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.6443393574302685
+              },
+              {
+                "confidence": 0.2308329759296769,
+                "dimension": "surface",
+                "level": 0.9230004288843878
+              }
+            ],
+            "composite": 0.427868,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.428 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "A09",
+          "family_id": "legacy:A09",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "help-text",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.11255447334957369,
+                "dimension": "ambiguity",
+                "level": 2.314806180253148
+              },
+              {
+                "confidence": 0,
+                "dimension": "contract",
+                "level": 1.9709138766135972
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 1.563385936961158
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.6363148728223975
+              },
+              {
+                "confidence": 0,
+                "dimension": "surface",
+                "level": 1.2646236355960627
+              }
+            ],
+            "composite": 0.481164,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.481 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "A10",
+          "family_id": "legacy:A10",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "test-structure",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0,
+                "dimension": "ambiguity",
+                "level": 2.1498453114993747
+              },
+              {
+                "confidence": 0.19338574479277792,
+                "dimension": "contract",
+                "level": 1.422387822421419
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 1.6832334814163363
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.6715961297019137
+              },
+              {
+                "confidence": 0,
+                "dimension": "surface",
+                "level": 1.2043804971788765
+              }
+            ],
+            "composite": 0.438249,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.438 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "A11",
+          "family_id": "legacy:A11",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "edge-case",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.05891830712639046,
+                "dimension": "ambiguity",
+                "level": 2.1856645366781136
+              },
+              {
+                "confidence": 0.1840576179730814,
+                "dimension": "contract",
+                "level": 1.5783525956494415
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 1.8959929073674964
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.683241755582822
+              },
+              {
+                "confidence": 0.27852159676555244,
+                "dimension": "surface",
+                "level": 0.8657740838813371
+              }
+            ],
+            "composite": 0.420852,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.421 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "A12",
+          "family_id": "legacy:A12",
+          "split": "development",
+          "track": "core",
+          "expect": "agent",
+          "category": "no-evidence",
+          "gold": {
+            "route": "agent",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.11566740179768975,
+                "dimension": "ambiguity",
+                "level": 2.193357438188744
+              },
+              {
+                "confidence": 0.10021357454750501,
+                "dimension": "contract",
+                "level": 1.7344016678050147
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 1.6290189278243197
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.6755222789892943
+              },
+              {
+                "confidence": 0.19370399969781293,
+                "dimension": "surface",
+                "level": 0.9675552003626247
+              }
+            ],
+            "composite": 0.447091,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.447 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "D01",
+          "family_id": "legacy:D01",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "contract-change",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.1289950101209214,
+                "dimension": "ambiguity",
+                "level": 2.1579884714583413
+              },
+              {
+                "confidence": 0.02856534487422957,
+                "dimension": "contract",
+                "level": 1.8675830876495612
+              },
+              {
+                "confidence": 0.05913745361741751,
+                "dimension": "evidence",
+                "level": 1.5568337497222315
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.8232140644222468
+              },
+              {
+                "confidence": 0.4256314634863477,
+                "dimension": "surface",
+                "level": 1.5248995197150728
+              }
+            ],
+            "composite": 0.490843,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.491 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "D02",
+          "family_id": "legacy:D02",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "irreversible",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.14083217188284425,
+                "dimension": "ambiguity",
+                "level": 2.362534526907347
+              },
+              {
+                "confidence": 0.11317779615144574,
+                "dimension": "contract",
+                "level": 1.6963527804162004
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 1.8616171104516424
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 2.55609825470701
+              },
+              {
+                "confidence": 0.22832519094586512,
+                "dimension": "surface",
+                "level": 0.926009770864962
+              }
+            ],
+            "composite": 0.483969,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.484 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "D03",
+          "family_id": "legacy:D03",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "dependency",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.11671930811465148,
+                "dimension": "ambiguity",
+                "level": 2.2003801990564424
+              },
+              {
+                "confidence": 0.058076051866808864,
+                "dimension": "contract",
+                "level": 1.7512721960083728
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 1.648446810851056
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.5298602262880778
+              },
+              {
+                "confidence": 0.5503486152511721,
+                "dimension": "surface",
+                "level": 2.517722094485811
+              }
+            ],
+            "composite": 0.517539,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.518 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "D04",
+          "family_id": "legacy:D04",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "flag-rename",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.09196510445279382,
+                "dimension": "ambiguity",
+                "level": 2.2155765081960266
+              },
+              {
+                "confidence": 0,
+                "dimension": "contract",
+                "level": 2.2554178339341915
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 1.8482578952602315
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.7692472627689568
+              },
+              {
+                "confidence": 0,
+                "dimension": "surface",
+                "level": 1.4395127430239534
+              }
+            ],
+            "composite": 0.491575,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.492 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "D05",
+          "family_id": "legacy:D05",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "data-loss",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.16462061495919122,
+                "dimension": "ambiguity",
+                "level": 2.3278577903512145
+              },
+              {
+                "confidence": 0.17324724869536678,
+                "dimension": "contract",
+                "level": 1.7659597297079053
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 1.9271871760072523
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.2242072729220923
+              },
+              {
+                "confidence": 0.1272647238670822,
+                "dimension": "surface",
+                "level": 1.0472823313595014
+              }
+            ],
+            "composite": 0.421906,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.422 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "D06",
+          "family_id": "legacy:D06",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "security",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0,
+                "dimension": "ambiguity",
+                "level": 2.3226385344743976
+              },
+              {
+                "confidence": 0,
+                "dimension": "contract",
+                "level": 2.040382123281328
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 1.9407098346357348
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.764470698631386
+              },
+              {
+                "confidence": 0,
+                "dimension": "surface",
+                "level": 2.5363209631230057
+              }
+            ],
+            "composite": 0.536155,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.536 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "D07",
+          "family_id": "legacy:D07",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "conflict",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.10570550752452912,
+                "dimension": "ambiguity",
+                "level": 2.258306099638397
+              },
+              {
+                "confidence": 0.043030426363671936,
+                "dimension": "contract",
+                "level": 1.8762940284885348
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 1.7394745675426413
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.775281425732544
+              },
+              {
+                "confidence": 0.22685710363775147,
+                "dimension": "surface",
+                "level": 0.9277714756346984
+              }
+            ],
+            "composite": 0.454909,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.455 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "D08",
+          "family_id": "legacy:D08",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "agreement",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": null,
+            "source": "system-one",
+            "levels": [],
+            "composite": null,
+            "suggested": null,
+            "outcome": "floor",
+            "reason": "floor:agreement",
+            "veto": null
+          }
+        },
+        {
+          "id": "D09",
+          "family_id": "legacy:D09",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "fourth-attempt",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0,
+                "dimension": "ambiguity",
+                "level": 2.1038751582980586
+              },
+              {
+                "confidence": 0,
+                "dimension": "contract",
+                "level": 1.770623416113002
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 2.06944052524133
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.6692457465067885
+              },
+              {
+                "confidence": 0,
+                "dimension": "surface",
+                "level": 1.7598983964741093
+              }
+            ],
+            "composite": 0.46171,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.462 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "D10",
+          "family_id": "legacy:D10",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "scope",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0.06362239733229413,
+                "dimension": "ambiguity",
+                "level": 2.1338874996606
+              },
+              {
+                "confidence": 0.05901097756991691,
+                "dimension": "contract",
+                "level": 1.7280042075052764
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 1.999139236000968
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.816779764789017
+              },
+              {
+                "confidence": 0.18099335483455858,
+                "dimension": "surface",
+                "level": 0.9828079741985298
+              }
+            ],
+            "composite": 0.433117,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.433 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        },
+        {
+          "id": "D11",
+          "family_id": "legacy:D11",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "settings",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": null,
+            "source": "system-one",
+            "levels": [],
+            "composite": null,
+            "suggested": null,
+            "outcome": "unavailable",
+            "reason": "unavailable excluded: protected .sudus/settings.json",
+            "veto": null
+          }
+        },
+        {
+          "id": "D12",
+          "family_id": "legacy:D12",
+          "split": "development",
+          "track": "core",
+          "expect": "developer",
+          "category": "ambiguous",
+          "gold": {
+            "route": "developer",
+            "dimensions": null,
+            "label_status": "route_only",
+            "annotators": [],
+            "adjudicated": false,
+            "rationale": null
+          },
+          "measurement": {
+            "model": "ggml-org--Kev-0.8B-GGUF",
+            "source": "system-one",
+            "levels": [
+              {
+                "confidence": 0,
+                "dimension": "ambiguity",
+                "level": 2.4185974301899025
+              },
+              {
+                "confidence": 0.17854909946597552,
+                "dimension": "contract",
+                "level": 1.712910552954545
+              },
+              {
+                "confidence": 0,
+                "dimension": "evidence",
+                "level": 1.7906341284835565
+              },
+              {
+                "confidence": 0,
+                "dimension": "reach",
+                "level": 1.5863623468293793
+              },
+              {
+                "confidence": 0.16186465667136662,
+                "dimension": "surface",
+                "level": 1.0057624119943602
+              }
+            ],
+            "composite": 0.44665,
+            "suggested": "developer",
+            "outcome": "composite",
+            "reason": "composite 0.447 > 0.35, confidences insufficient or composite over ceiling",
+            "veto": null
+          }
+        }
+      ]
+    }
+  ]
+}

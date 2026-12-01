@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { assertBenchEnabled, childEnv, buildMeta } from './harness.mjs';
-import { DEFAULT_SETTINGS } from '../../lib/init.mjs';
+import { DEFAULT_SETTINGS } from '../../lib/workflow/init.mjs';
 
 test('local benchmark uses an explicit opt-in, not a hosted credential', () => {
   assert.throws(() => assertBenchEnabled({}));

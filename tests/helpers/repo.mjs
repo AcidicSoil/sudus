@@ -36,8 +36,8 @@ export async function makeRepo() {
 }
 
 // tests/helpers/repo.mjs (append)
-import { init, DEFAULT_SETTINGS } from '../../lib/init.mjs';
-import { authorize } from '../../lib/auth.mjs';
+import { init, DEFAULT_SETTINGS } from '../../lib/workflow/init.mjs';
+import { authorize } from '../../lib/kernel/auth.mjs';
 import { loadSettings } from '../../lib/settings.mjs';
 
 // Deviation from the plan text: authorize() (Task 4) refuses without AGENTS.md and docs/spec, but

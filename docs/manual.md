@@ -1069,6 +1069,18 @@ No registry means that Sudus retains the prior behavior: it does not launch a
 server and connects to the configured loopback endpoint directly. No automatic
 model downloads or fallbacks occur.
 
+For several local models, the registry also supports a model-independent entry
+with `"mode": "router"` and no `model` field. Configure llama.cpp's
+`--models-dir` and optionally `--models-preset` in its launch arguments.
+Run `sudus models` to discover the configured routers, or `sudus models
+--endpoint <loopback-systemone-url>` to inspect one endpoint. Discovery filters
+the service's native decision-capability metadata and does not request model
+loading. Select an exact returned ID in the protected project settings.
+The selected model is checked and loaded before inference; failures do not
+select a substitute. See the [router configuration example](../README.md#discover-multiple-local-models).
+An advertised decision capability does not establish checkpoint provenance
+or calibration.
+
 Use the same configuration shape for every future compatible model.
 
 The `inference` settings block is shown in the README. Set its `enabled`,
@@ -1510,18 +1522,18 @@ agreement instruct the agent how to reason and when to stop.
 
 | Behavior explained here | Implementation |
 |---|---|
-| Verdicts, actions, and precedence | `lib/wake.mjs` |
-| The command table and `--help` | `lib/cli.mjs` |
+| Verdicts, actions, and precedence | `lib/workflow/wake.mjs` |
+| The command table and `--help` | `lib/commands/cli.mjs` |
 | Requirement grammar and the spec lint | `lib/spec.mjs` |
 | Settings validation | `lib/settings.mjs` |
-| Mechanisms, receipts, and freshness | `lib/mechanisms.mjs`, `lib/check.mjs` |
-| The action lease and crash recovery | `lib/lease.mjs`, `lib/tx.mjs` |
-| Commitments, items, and the ADR | `lib/commitment.mjs`, `lib/adr.mjs` |
-| Scope breaches | `lib/scope.mjs` |
-| Escalations and answers | `lib/escalate.mjs` |
-| Review, the brief, and the adversary | `lib/review.mjs` |
-| The evaluator | `lib/evaluate.mjs`, `bin/inference.mjs` |
-| Pushing the durable refs | `lib/travel.mjs` |
+| Mechanisms, receipts, and freshness | `lib/workflow/mechanisms.mjs`, `lib/kernel/check.mjs` |
+| The action lease and crash recovery | `lib/kernel/lease.mjs`, `lib/kernel/tx.mjs` |
+| Commitments, items, and the ADR | `lib/workflow/commitment.mjs`, `lib/workflow/adr.mjs` |
+| Scope breaches | `lib/kernel/scope.mjs` |
+| Escalations and answers | `lib/workflow/escalate.mjs` |
+| Review, the brief, and the adversary | `lib/workflow/review.mjs` |
+| The evaluator | `lib/workflow/evaluate.mjs`, `lib/inference/transport.mjs` |
+| Pushing the durable refs | `lib/workflow/travel.mjs` |
 | Starting a project and confirming behavior | `skills/new-project/SKILL.md`, `skills/existing-project/SKILL.md`, `skills/next-feature/SKILL.md` |
 | The agent's per-turn and per-project responsibilities | `skills/new-project/templates/AGENTS.md` |
 | Reporting a defect in Sudus itself, and updating when it is fixed | `skills/report-sudus-issue/SKILL.md` |

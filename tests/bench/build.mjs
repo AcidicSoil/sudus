@@ -4,12 +4,12 @@ import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { init } from '../../lib/init.mjs';
+import { init } from '../../lib/workflow/init.mjs';
 import { loadSettings } from '../../lib/settings.mjs';
-import { declare } from '../../lib/mechanisms.mjs';
-import { authorize } from '../../lib/auth.mjs';
-import { start } from '../../lib/commitment.mjs';
-import { begin } from '../../lib/lease.mjs';
+import { declare } from '../../lib/workflow/mechanisms.mjs';
+import { authorize } from '../../lib/kernel/auth.mjs';
+import { start } from '../../lib/workflow/commitment.mjs';
+import { begin } from '../../lib/kernel/lease.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SCENARIOS = JSON.parse(readFileSync(join(HERE, 'scenarios.json'), 'utf8'));
