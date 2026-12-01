@@ -32,7 +32,7 @@ function mockService({online=false,model='clef-flash',stuck=false}={}) {
  };
  return {fetchImpl,spawnImpl,spawned};
 }
-const options=(fixture,service)=>({...fixture,model:'clef-flash',endpoint,fetchImpl:service.fetchImpl,spawnImpl:service.spawnImpl,pollMs:15});
+const options=(fixture,service)=>({...fixture,model:'clef-flash',endpoint,fetchImpl:service.fetchImpl,spawnImpl:service.spawnImpl,portFreeImpl:async()=>true,pollMs:15});
 
 test('unknown model or missing registry does not start anything',async()=>fixture(async fx=>{
  const svc=mockService();
@@ -183,3 +183,97 @@ test('router tolerates a transient inventory timeout during model startup', asyn
   assert.equal(interrupted, true);
   assert.equal(svc.calls.filter(call => call[0] === '/models/load').length, 1);
 }, routerEntry));
+
+test('an occupied TCP port with broken HTTP never starts a competing runtime', async () => {
+  const { createServer } = await import('node:net');
+  const { once } = await import('node:events');
+  const server = createServer(socket => socket.destroy());
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const target = 'http://127.0.0.1:' + server.address().port + '/v1/systemone';
+  try {
+    await fixture(async fx => {
+      let launches = 0;
+      await assert.rejects(ensureRuntime({ ...fx, model: entry.model, endpoint: target,
+        spawnImpl: () => { launches++; throw Error('should not launch'); }, pollMs: 20 }),
+        e => e instanceof RuntimeStartError && e.kind === 'startup_timeout');
+      assert.equal(launches, 0);
+    }, { endpoint: target, startup_timeout_ms: 300 });
+  } finally { await new Promise(resolve => server.close(resolve)); }
+});
+
+test('real independent callers launch once and restart after the owned service dies', async () => {
+  const { createServer } = await import('node:net');
+  const { once } = await import('node:events');
+  const { execFile } = await import('node:child_process');
+  const { promisify } = await import('node:util');
+  const { readFile } = await import('node:fs/promises');
+  const portCheck = createServer();
+  portCheck.listen(0, '127.0.0.1');
+  await once(portCheck, 'listening');
+  const port = portCheck.address().port;
+  await new Promise(resolve => portCheck.close(resolve));
+  const dir = await mkdtemp(join(tmpdir(), 'sudus-runtime-process-'));
+  const registryPath = join(dir, 'runtimes.json'), lockDir = join(dir, 'locks');
+  const serviceFile = join(dir, 'service.mjs'), pidFile = join(dir, 'pids');
+  const target = 'http://127.0.0.1:' + port + '/v1/systemone';
+  const run = promisify(execFile);
+  const moduleUrl = new URL('../../lib/inference/runtime-startup.mjs', import.meta.url).href;
+  const invoke = () => run(process.execPath, ['--input-type=module', '-e',
+    'import {ensureRuntime} from ' + JSON.stringify(moduleUrl) + '; await ensureRuntime(' +
+    JSON.stringify({ model: 'test-model', endpoint: target, registryPath, lockDir, pollMs: 25 }) + ');'],
+    { timeout: 10000 });
+  const pids = async () => (await readFile(pidFile, 'utf8').catch(() => '')).trim().split(/\s+/).filter(Boolean).map(Number);
+  try {
+    await writeFile(serviceFile, `import {createServer} from 'node:http';
+      import {appendFileSync} from 'node:fs';
+      appendFileSync(${JSON.stringify(pidFile)}, process.pid+'\\n');
+      setTimeout(()=>createServer((req,res)=>{res.setHeader('Content-Type','application/json');
+        res.end(JSON.stringify(req.url==='/health'?{status:'ok'}:{data:[{id:'test-model'}]}));
+      }).listen(${port},'127.0.0.1'),250);`);
+    await writeFile(registryPath, JSON.stringify({ version:1, runtimes:[{
+      model:'test-model',endpoint:target,executable:process.execPath,args:[serviceFile],startup_timeout_ms:5000 }]}));
+    await Promise.all([invoke(), invoke(), invoke()]);
+    const first = await pids();
+    assert.equal(first.length, 1);
+    process.kill(first[0], 'SIGTERM');
+    for(let i=0;i<100;i++){
+      try { await fetch(new URL('/health', target),{signal:AbortSignal.timeout(50)}); }
+      catch { break; }
+      await delay(20);
+    }
+    await invoke();
+    assert.equal((await pids()).length,2);
+  } finally {
+    for(const pid of await pids()) { try { process.kill(pid,'SIGTERM'); } catch {} }
+    await rm(dir,{recursive:true,force:true});
+  }
+});
+
+test('a live launch owner cannot be displaced merely because its lock is old', async()=>fixture(async fx=>{
+  const {mkdir,utimes} = await import('node:fs/promises');
+  const {createHash} = await import('node:crypto');
+  const lock=join(fx.lockDir,createHash('sha256').update(endpoint).digest('hex').slice(0,32)+'.lock');
+  await mkdir(lock,{recursive:true});
+  await writeFile(join(lock,'owner-'+process.pid+'-00000000-0000-4000-8000-000000000000'),'');
+  const old = new Date(Date.now()-60000);
+  await utimes(lock,old,old);
+  const svc=mockService();
+  await assert.rejects(ensureRuntime(options(fx,svc)),e=>e.kind==='startup_timeout');
+  assert.equal(svc.spawned.length,0);
+},{startup_timeout_ms:300}));
+
+test('a dead launch owner is recovered without waiting for its lock to age', async()=>fixture(async fx=>{
+  const {mkdir} = await import('node:fs/promises');
+  const {createHash} = await import('node:crypto');
+  const {spawn} = await import('node:child_process');
+  const {once} = await import('node:events');
+  const child=spawn(process.execPath,['-e','']);
+  await once(child,'exit');
+  const lock=join(fx.lockDir,createHash('sha256').update(endpoint).digest('hex').slice(0,32)+'.lock');
+  await mkdir(lock,{recursive:true});
+  await writeFile(join(lock,'owner-'+child.pid+'-00000000-0000-4000-8000-000000000000'),'');
+  const svc=mockService();
+  assert.equal(await ensureRuntime(options(fx,svc)),true);
+  assert.equal(svc.spawned.length,1);
+},{startup_timeout_ms:500}));
