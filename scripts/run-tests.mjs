@@ -13,7 +13,7 @@ try {
   // Git exports these to hooks; temporary fixture repositories must not inherit them.
   for (const name of ['GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_COMMON_DIR',
     'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_QUARANTINE_PATH']) delete env[name];
-  const tests = ['tests/*.test.mjs', 'tests/*.test.ts', 'tests/bench/*.test.mjs']
+  const tests = ['tests/**/*.test.mjs', 'tests/**/*.test.ts']
     .flatMap((pattern) => globSync(pattern)).sort();
   const result = spawnSync(process.execPath, ['--test', ...tests], { env, stdio: 'inherit' });
   if (result.error) throw result.error;

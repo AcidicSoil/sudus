@@ -1,6 +1,6 @@
 // tests/helpers/mechanism-fixture.mjs
 import { makeProject } from './repo.mjs';
-import { declare } from '../../lib/mechanisms.mjs';
+import { declare } from '../../lib/workflow/mechanisms.mjs';
 
 export const SPEC = `Prefix: DEMO
 

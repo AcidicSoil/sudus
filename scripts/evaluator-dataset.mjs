@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { datasetStats, loadDataset, validateDataset } from '../lib/evaluator-dataset.mjs';
+import { datasetStats, loadDataset, validateDataset } from '../lib/inference/evaluator-dataset.mjs';
 
 function sourceRef(path) {
   const rel = relative(process.cwd(), resolve(path)).replaceAll('\\', '/');

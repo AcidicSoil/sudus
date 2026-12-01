@@ -4,13 +4,13 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, existsSync
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import assert from "node:assert/strict";
-import { wake } from "../../lib/wake.mjs";
+import { wake } from "../../lib/workflow/wake.mjs";
 import { readLog } from "../../lib/records.mjs";
-import { authorize } from "../../lib/auth.mjs";
-import { init } from "../../lib/init.mjs";
+import { authorize } from "../../lib/kernel/auth.mjs";
+import { init } from "../../lib/workflow/init.mjs";
 import { loadSettings } from "../../lib/settings.mjs";
-import { answer } from '../../lib/escalate.mjs';
-import { supersede, retire } from "../../lib/commitment.mjs";
+import { answer } from '../../lib/workflow/escalate.mjs';
+import { supersede, retire } from "../../lib/workflow/commitment.mjs";
 
 export const ROOT = resolve(new URL("../..", import.meta.url).pathname);
 export const KERNEL = join(ROOT, "bin/sudus.mjs");

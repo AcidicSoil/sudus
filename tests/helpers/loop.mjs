@@ -1,4 +1,4 @@
-import { cloneId } from '../../lib/inbox.mjs';
+import { cloneId } from '../../lib/kernel/inbox.mjs';
 import { mkdir, writeFile, readFile, rm, symlink } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { makeProject } from './repo.mjs';
@@ -6,10 +6,10 @@ import { git } from '../../lib/gitx.mjs';
 import { appendRecord, readLog, range } from '../../lib/records.mjs';
 import { writeWorkspaceSnapshot } from '../../lib/snapshots.mjs';
 import { parseDomainFile } from '../../lib/spec.mjs';
-import { declare } from '../../lib/mechanisms.mjs';
-import { check } from '../../lib/check.mjs';
-import { reviewMechanism } from '../../lib/mechanisms.mjs';
-import { appendDecision } from '../../lib/adr.mjs';
+import { declare } from '../../lib/workflow/mechanisms.mjs';
+import { check } from '../../lib/kernel/check.mjs';
+import { reviewMechanism } from '../../lib/workflow/mechanisms.mjs';
+import { appendDecision } from '../../lib/workflow/adr.mjs';
 import { spawnSync } from 'node:child_process';
 
 const domainFile = (reqs) => 'Prefix: DEMO\n\n' + reqs.map((r) =>

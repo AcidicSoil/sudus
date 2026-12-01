@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildLedgerProject } from './build.mjs';
-import { wake } from '../../lib/wake.mjs';
+import { wake } from '../../lib/workflow/wake.mjs';
 import { readLog } from '../../lib/records.mjs';
 import { loadSettings } from '../../lib/settings.mjs';
 

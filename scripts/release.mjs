@@ -58,7 +58,7 @@ export async function release(cwd, next, { wake } = {}) {
     const found = scanAttribution(cwd, last ? `${last}..HEAD` : "HEAD");
     if (found.length) refuse(`attribution forbidden; found in ${found.map((f) => f.sha.slice(0, 7) + ": " + f.line).join("; ")}`);
   }
-  const w = await (wake ?? (await import("../lib/wake.mjs")).wake)(cwd);
+  const w = await (wake ?? (await import("../lib/workflow/wake.mjs")).wake)(cwd);
   if (w.verdict !== "Done") refuse(`the loop is not at Done: ${[w.verdict ?? w.line, w.action, w.target].filter(Boolean).join(" ")}`);
   for (const [f, t] of texts) writeFileSync(join(cwd, f), t.replace(field(), (m) => m.replace(`"${current}"`, `"${next}"`)));
   git(cwd, "add", "--", ...FILES);
