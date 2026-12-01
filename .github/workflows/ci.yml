@@ -1,0 +1,31 @@
+name: Sudus CI
+on:
+  push:
+    branches: [main, 'feat/**']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [24, 26]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - run: python3 -m unittest discover -s tests
+      - run: npm run dataset:check
+      - name: Verify packaged CLI
+        run: |
+          out="$(mktemp -d)"
+          npm pack --pack-destination "$out"
+          tar -xzf "$out"/sudus-*.tgz -C "$out"
+          node "$out/package/bin/sudus.mjs" --version
+          node "$out/package/bin/cairn.mjs" --version
+          node "$out/package/bin/sudus.mjs" --help
