@@ -1072,7 +1072,10 @@ model downloads or fallbacks occur.
 For several local models, the registry also supports a model-independent entry
 with `"mode": "router"` and no `model` field. Configure llama.cpp's
 `--models-dir` and optionally `--models-preset` in its launch arguments.
-Run `sudus models` to discover the configured routers, or `sudus models
+An externally managed gateway can instead use `"mode": "gateway"` with only
+an endpoint and startup timeout; Sudus never launches a process for that entry
+and asks the gateway to prepare the selected model before each measurement.
+Run `sudus models` to discover the configured routers and gateways, or `sudus models
 --endpoint <loopback-systemone-url>` to inspect one endpoint. Discovery filters
 the service's native decision-capability metadata and does not request model
 loading. Select an exact returned ID in the protected project settings.

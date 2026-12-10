@@ -157,6 +157,31 @@ project files cannot specify executables. Sudus does not request model downloads
 change backend, or silently select a substitute model. The service
 remains running but sleeping between uses, until stopped or WSL exits.
 
+### Reuse an externally managed System One gateway
+
+If an existing local gateway owns model discovery, startup and idle unloading,
+register its endpoint without an executable, model list or launch arguments:
+
+```json
+{
+  "version": 1,
+  "runtimes": [
+    {
+      "mode": "gateway",
+      "endpoint": "http://127.0.0.1:8775/v1/systemone",
+      "startup_timeout_ms": 300000
+    }
+  ]
+}
+```
+
+With this example, `sudus models` reads the gateway inventory and never starts
+a separate server. Use the selected ID and endpoint in the authorized project
+inference settings. Before each measurement, Sudus asks the gateway to prepare
+the selected model via `POST /models/load` (HTTP 200 or 202) and waits for its
+ready status. The gateway remains responsible for its own runtime and model
+configuration. If it is unavailable, Sudus fails without starting a substitute.
+
 ### Discover multiple local models
 
 For llama.cpp router mode, register an endpoint once rather than listing every
@@ -194,7 +219,7 @@ sudus models --endpoint http://127.0.0.1:8800/v1/systemone
 
 The command returns JSON containing endpoint, model ID and status for
 available models advertising `architecture.output_modalities: ["decisions"]`.
-With no endpoint it discovers configured routers; with an endpoint it can
+With no endpoint it discovers configured routers and gateways; with an endpoint it can
 also inspect a running unregistered loopback service. Discovery may start
 a registered router, but never requests model loading or sends project state.
 Text-only, incomplete and failed models are excluded. A model reporting native

@@ -133,6 +133,51 @@ test('discovery starts a configured router without loading weights and filters n
   assert.equal(svc.calls.some(call => call[1] === 'POST'), false);
 }, routerEntry));
 
+test('external gateway discovery and preparation reuse its profiles without launching a process', async () => {
+  const { createServer } = await import('node:http');
+  const { once } = await import('node:events');
+  const { discoverModels } = await import('../../lib/inference/runtime-startup.mjs');
+  const calls = [];
+  let state = 'unloaded';
+  const server = createServer((req, res) => {
+    calls.push([req.method, req.url]);
+    res.setHeader('Content-Type', 'application/json');
+    if (req.url === '/models/load') {
+      state = 'loaded';
+      res.writeHead(202);
+      res.end('{}');
+    } else {
+      res.end(JSON.stringify({ data: [modelCard('droid/kev', state)] }));
+    }
+  });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const target = 'http://127.0.0.1:' + server.address().port + '/v1/systemone';
+  const dir = await mkdtemp(join(tmpdir(), 'sudus-gateway-'));
+  const registryPath = join(dir, 'runtimes.json');
+  try {
+    await writeFile(registryPath, JSON.stringify({ version: 1, runtimes: [
+      { mode: 'gateway', endpoint: target, startup_timeout_ms: 2000 },
+    ] }));
+    const opts = { registryPath, endpoint: target, model: 'droid/kev',
+      spawnImpl: () => assert.fail('gateway must own the runtime'), pollMs: 10 };
+    assert.deepEqual(await discoverModels({ registryPath }), [
+      { endpoint: target, model: 'droid/kev', status: 'unloaded' },
+    ]);
+    assert.deepEqual(calls, [['GET', '/v1/models']]);
+    assert.equal(await ensureRuntime(opts), true);
+    // The gateway may retain a loaded status after the backend idles out.
+    // Re-prepare through the owner rather than trusting that stale status.
+    assert.equal(await ensureRuntime(opts), true);
+    assert.equal(calls.filter(([method]) => method === 'POST').length, 2);
+    await assert.rejects(ensureRuntime({ ...opts, model: 'droid/missing' }), e => e.kind === 'model_mismatch');
+    assert.equal(calls.filter(([method]) => method === 'POST').length, 2);
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
 test('models CLI discovers a running loopback inventory without a project or starting models', async () => {
   const { createServer } = await import('node:http');
   const { once } = await import('node:events');
@@ -200,6 +245,28 @@ test('an occupied TCP port with broken HTTP never starts a competing runtime', a
       assert.equal(launches, 0);
     }, { endpoint: target, startup_timeout_ms: 300 });
   } finally { await new Promise(resolve => server.close(resolve)); }
+});
+
+test('timed-out loopback connection permits launch only when the port can be bound', async () => {
+  const { createServer } = await import('node:net');
+  const { once } = await import('node:events');
+  const { portFree } = await import('../../lib/inference/runtime-startup.mjs');
+  const server = createServer();
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const target = 'http://127.0.0.1:' + server.address().port + '/v1/systemone';
+  const timedOutConnection = () => {
+    const socket = new EventEmitter();
+    socket.destroy = () => {};
+    socket.setTimeout = (_ms, callback) => queueMicrotask(callback);
+    return socket;
+  };
+  try {
+    assert.equal(await portFree(target, timedOutConnection), false);
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+  }
+  assert.equal(await portFree(target, timedOutConnection), true);
 });
 
 test('real independent callers launch once and restart after the owned service dies', async () => {
